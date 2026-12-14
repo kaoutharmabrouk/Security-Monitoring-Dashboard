@@ -1,0 +1,27 @@
+
+[
+  {
+    "id": "DEV-001",
+    "name": "Web Server",
+    "ipAddress": "192.168.1.10",
+    "type": "Server",
+    "status": "protected",
+    "lastSeen": "2026-12-14T08:50:00Z"
+  },
+  {
+    "id": "DEV-002",
+    "name": "Accounting Workstation",
+    "ipAddress": "192.168.1.24",
+    "type": "Workstation",
+    "status": "warning",
+    "lastSeen": "2026-12-14T08:45:00Z"
+  },
+  {
+    "id": "DEV-003",
+    "name": "Main Router",
+    "ipAddress": "192.168.1.1",
+    "type": "Router",
+    "status": "alert",
+    "lastSeen": "2026-12-14T08:40:00Z"
+  }
+]

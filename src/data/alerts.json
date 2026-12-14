@@ -1,0 +1,43 @@
+
+[
+  {
+    "id": "ALT-001",
+    "type": "Brute Force",
+    "severity": "critical",
+    "sourceIp": "203.0.113.24",
+    "target": "Web Server",
+    "timestamp": "2026-12-14T08:30:00Z",
+    "status": "open",
+    "description": "Multiple failed login attempts detected"
+  },
+  {
+    "id": "ALT-002",
+    "type": "Port Scanning",
+    "severity": "medium",
+    "sourceIp": "198.51.100.15",
+    "target": "Router",
+    "timestamp": "2026-12-14T08:35:00Z",
+    "status": "open",
+    "description": "Suspicious port scanning activity"
+  },
+  {
+    "id": "ALT-003",
+    "type": "Malware",
+    "severity": "high",
+    "sourceIp": "192.0.2.45",
+    "target": "Workstation",
+    "timestamp": "2026-12-14T08:40:00Z",
+    "status": "resolved",
+    "description": "Malicious file detected"
+  },
+  {
+    "id": "ALT-004",
+    "type": "Phishing",
+    "severity": "low",
+    "sourceIp": "203.0.113.50",
+    "target": "Email Server",
+    "timestamp": "2026-12-14T08:45:00Z",
+    "status": "ignored",
+    "description": "Suspicious email reported"
+  }
+]

@@ -1,0 +1,269 @@
+
+/* =========================
+   DEVICES PAGE
+========================= */
+
+.so-devices-page {
+  width: 100%;
+  min-height: calc(100vh - 85px);
+  padding: 30px;
+  background: #0B0720;
+  color: #F2E9FF;
+}
+
+/* HEADER */
+
+.so-devices-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px;
+}
+
+.so-devices-header h2 {
+  margin: 0;
+  font-size: 25px;
+  color: #F2E9FF;
+}
+
+.so-devices-header p {
+  margin: 8px 0 12px;
+  color: #A99ABF;
+  font-size: 13px;
+}
+
+.so-devices-tag {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 5px;
+  background: rgba(157, 113, 232, 0.15);
+  color: #D1B8FF;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+/* STATISTICS */
+
+.so-devices-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+.so-device-stat {
+  padding: 22px;
+  border-radius: 12px;
+  background: #25134D;
+  border: 1px solid rgba(209, 184, 255, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  transition: 0.2s ease;
+}
+
+.so-device-stat:hover {
+  transform: translateY(-3px);
+  border-color: #6A2FC8;
+}
+
+.so-device-stat span {
+  color: #B9A9D4;
+  font-size: 13px;
+}
+
+.so-device-stat strong {
+  font-size: 29px;
+  color: #F2E9FF;
+}
+
+.so-device-stat .so-protected-number {
+  color: #20D6A0;
+}
+
+.so-device-stat .so-warning-number {
+  color: #FF9F43;
+}
+
+.so-device-stat .so-alert-number {
+  color: #FF456A;
+}
+
+/* TABLE CARD */
+
+.so-devices-table-card {
+  background: #25134D;
+  border: 1px solid rgba(209, 184, 255, 0.12);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.so-devices-table-header {
+  padding: 22px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(209, 184, 255, 0.12);
+}
+
+.so-devices-table-header h3 {
+  margin: 0;
+  font-size: 17px;
+}
+
+.so-devices-table-header p {
+  margin: 6px 0 0;
+  color: #A99ABF;
+  font-size: 12px;
+}
+
+.so-devices-count {
+  padding: 7px 12px;
+  border-radius: 6px;
+  background: rgba(106, 47, 200, 0.2);
+  color: #D1B8FF;
+  font-size: 12px;
+}
+
+/* TABLE */
+
+.so-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.so-devices-table {
+  width: 100%;
+  min-width: 700px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.so-devices-table th {
+  padding: 16px 22px;
+  background: rgba(11, 7, 32, 0.35);
+  color: #A99ABF;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  white-space: nowrap;
+}
+
+.so-devices-table td {
+  padding: 18px 22px;
+  border-bottom: 1px solid rgba(209, 184, 255, 0.08);
+  color: #E5D9F5;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.so-devices-table tbody tr {
+  transition: background 0.2s ease;
+}
+
+.so-devices-table tbody tr:hover {
+  background: rgba(157, 113, 232, 0.07);
+}
+
+.so-devices-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* DEVICE NAME */
+
+.so-device-name {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.so-device-name strong {
+  color: #F2E9FF;
+  font-size: 13px;
+}
+
+.so-device-name small {
+  color: #9484AC;
+  font-size: 11px;
+}
+
+/* STATUS */
+
+.so-device-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.so-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.so-status-protected {
+  background: rgba(32, 214, 160, 0.12);
+  color: #20D6A0;
+}
+
+.so-status-protected .so-status-dot {
+  background: #20D6A0;
+}
+
+.so-status-warning {
+  background: rgba(255, 159, 67, 0.12);
+  color: #FF9F43;
+}
+
+.so-status-warning .so-status-dot {
+  background: #FF9F43;
+}
+
+.so-status-alert {
+  background: rgba(255, 69, 106, 0.12);
+  color: #FF456A;
+}
+
+.so-status-alert .so-status-dot {
+  background: #FF456A;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1000px) {
+  .so-devices-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .so-devices-page {
+    padding: 18px 12px;
+  }
+
+  .so-devices-header h2 {
+    font-size: 21px;
+  }
+
+  .so-devices-stats {
+    gap: 10px;
+  }
+
+  .so-device-stat {
+    padding: 16px;
+  }
+
+  .so-device-stat strong {
+    font-size: 24px;
+  }
+
+  .so-devices-table-header {
+    padding: 17px;
+  }
+}
