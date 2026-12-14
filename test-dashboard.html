@@ -1,0 +1,41 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test SecMonitor</title>
+
+    <link rel="stylesheet" href="./dist/sec-monitor.css">
+</head>
+
+<body>
+
+    <h1>Test de Security Monitoring Dashboard</h1>
+
+    <div id="security-dashboard"></div>
+
+    <script src="./dist/sec-monitor.iife.js"></script>
+
+    <script>
+        // Test 1 : Initialisation
+        SecMonitor.init({
+            target: "#security-dashboard",
+            theme: "dark",
+            title: "SecMonitor"
+        });
+
+        console.log("Test init : dashboard initialisé");
+
+        // Test 2 : Événement
+        SecMonitor.on("navigation:change", (data) => {
+            console.log("Navigation :", data.view);
+        });
+
+        // Test 3 : Changement du thème
+        SecMonitor.setTheme("light");
+        console.log("Test thème clair réussi");
+    </script>
+
+</body>
+</html>

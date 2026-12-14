@@ -1,0 +1,53 @@
+:root {
+  --so-font: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+.so-root {
+  --so-bg: #0b0720;
+  --so-panel: #15103d;
+  --so-panel-2: #25134d;
+  --so-text: #f2e9ff;
+  --so-muted: #c3b6df;
+  --so-border: #6a2fc8;
+  --so-accent: #9d71e8;
+  --so-shadow: 0 12px 36px rgb(0 0 0 / 20%);
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 420px;
+  padding: 20px;
+  color: var(--so-text);
+  background: var(--so-bg);
+  border: 1px solid var(--so-border);
+  border-radius: 16px;
+  font-family: var(--so-font);
+}
+.so-root[data-so-theme="light"] {
+  --so-bg: #f5f3fb;
+  --so-panel: #fff;
+  --so-panel-2: #eee8fa;
+  --so-text: #211638;
+  --so-muted: #625875;
+  --so-border: #c8b4eb;
+  --so-accent: #6a2fc8;
+  --so-shadow: 0 8px 24px rgb(35 20 60 / 8%);
+}
+.so-root *, .so-root *::before, .so-root *::after { box-sizing: border-box; }
+.so-root button { font: inherit; }
+.so-header { display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+.so-brand { display:flex; align-items:center; gap:12px; }
+.so-brand__mark { display:grid; place-items:center; width:42px; height:42px; border:1px solid var(--so-accent); border-radius:12px; color:var(--so-accent); font-size:26px; }
+.so-brand__name { display:block; font-size:20px; }
+.so-brand__subtitle { display:block; margin-top:3px; color:var(--so-muted); font-size:12px; }
+.so-theme-toggle, .so-nav-item { border:1px solid var(--so-border); border-radius:9px; padding:9px 13px; color:var(--so-text); background:var(--so-panel); cursor:pointer; }
+.so-theme-toggle:hover, .so-nav-item:hover { border-color:var(--so-accent); }
+.so-navigation { display:flex; flex-wrap:wrap; gap:8px; margin:22px 0; padding-bottom:14px; border-bottom:1px solid var(--so-border); }
+.so-nav-item--active { color:#fff; background:#6a2fc8; }
+.so-content { min-height:260px; padding:12px; border:1px solid var(--so-border); border-radius:12px; background:var(--so-panel); box-shadow:var(--so-shadow); }
+.so-widget-slot:empty { display:none; }
+.so-widget-slot + .so-widget-slot { margin-top:16px; }
+@media (max-width: 600px) {
+  .so-root { padding:12px; }
+  .so-header { align-items:flex-start; }
+  .so-theme-toggle { width:100%; }
+  .so-navigation { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .so-nav-item { width:100%; }
+}
