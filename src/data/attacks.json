@@ -1,0 +1,39 @@
+
+[
+  {
+    "id": "ATK-001",
+    "type": "Brute Force",
+    "severity": "critical",
+    "sourceIp": "203.0.113.24",
+    "target": "Web Server",
+    "timestamp": "2026-12-14T08:30:00Z",
+    "status": "blocked",
+    "country": "Morocco",
+    "latitude": 31.6295,
+    "longitude": -7.9811
+  },
+  {
+    "id": "ATK-002",
+    "type": "DDoS",
+    "severity": "high",
+    "sourceIp": "198.51.100.15",
+    "target": "Main Network",
+    "timestamp": "2026-12-14T08:35:00Z",
+    "status": "blocked",
+    "country": "France",
+    "latitude": 48.8566,
+    "longitude": 2.3522
+  },
+  {
+    "id": "ATK-003",
+    "type": "Port Scanning",
+    "severity": "medium",
+    "sourceIp": "192.0.2.45",
+    "target": "Router",
+    "timestamp": "2026-12-14T08:40:00Z",
+    "status": "detected",
+    "country": "Germany",
+    "latitude": 52.52,
+    "longitude": 13.405
+  }
+]
