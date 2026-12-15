@@ -236,7 +236,7 @@
 
 /* RESPONSIVE */
 
-@media (max-width: 1000px) {
+@media (max-width: 900px) {
   .so-devices-stats {
     grid-template-columns: repeat(2, 1fr);
   }

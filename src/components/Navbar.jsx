@@ -1,11 +1,10 @@
 
-import React from "react";
-
 import { getAlerts } from "../data/securityData.js";
 import { exportAlertsToCSV } from "../utils/exportCSV.js";
 
 function Navbar({ activePage }) {
   const pageTitles = {
+    overview: "Security Overview",
     "attack-map": "Attack Map",
     devices: "Devices"
   };
