@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import attacks from "../data/attacks.json";
 import "../styles/Overview.css";
 
@@ -37,38 +37,87 @@ function MetricCard({ icon, label, value, change, tone }) {
   );
 }
 
+function ChartCanvas({ type, data, options, label, className = "" }) {
+  const canvasRef = useRef(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    let chart;
+
+    import("chart.js").then((chartJs) => {
+      if (cancelled || !canvasRef.current) return;
+      chartJs.Chart.register(
+        chartJs.BarController,
+        chartJs.BarElement,
+        chartJs.CategoryScale,
+        chartJs.DoughnutController,
+        chartJs.LinearScale,
+        chartJs.LineController,
+        chartJs.LineElement,
+        chartJs.PointElement,
+        chartJs.Tooltip,
+      );
+      chart = new chartJs.Chart(canvasRef.current, { type, data, options });
+    });
+
+    return () => {
+      cancelled = true;
+      chart?.destroy();
+    };
+  }, [data, label, options, type]);
+
+  return (
+    <div className={`so-chart-canvas ${className}`}>
+      <canvas ref={canvasRef} role="img" aria-label={label} />
+    </div>
+  );
+}
+
 function TrafficChart({ events, hours, now }) {
   const pointCount = hours === 24 ? 9 : 8;
+  const duration = hours * 60 * 60 * 1000;
+  const bucketSize = duration / pointCount;
   const bins = Array.from({ length: pointCount }, (_, index) => {
-    const end = now - ((pointCount - 1 - index) * hours * 60 * 60 * 1000) / pointCount;
-    const start = now - ((pointCount - index) * hours * 60 * 60 * 1000) / pointCount;
+    const start = now - duration + index * bucketSize;
+    const end = start + bucketSize;
     return events.filter((event) => {
       const time = new Date(event.timestamp).getTime();
       return Number.isFinite(time) && time >= start && (index === pointCount - 1 ? time <= end : time < end);
     }).length;
   });
-  const maximum = Math.max(1, ...bins);
-  const points = bins.map((value, index) => `${24 + index * 44},${112 - (value / maximum) * 82}`).join(" ");
-  const area = `24,112 ${points} ${24 + (pointCount - 1) * 44},112`;
+  const labels = Array.from({ length: pointCount }, (_, index) => {
+    const time = new Date(now - duration + index * bucketSize);
+    return hours === 24
+      ? time.toLocaleTimeString("fr-FR", { hour: "2-digit" })
+      : time.toLocaleDateString("fr-FR", { day: "2-digit", month: "2-digit" });
+  });
+  const data = {
+    labels,
+    datasets: [{
+      label: "Événements",
+      data: bins,
+      borderColor: "#b36bff",
+      backgroundColor: "rgba(157, 113, 232, .2)",
+      pointBackgroundColor: "#d1b8ff",
+      pointBorderColor: "#8b42e6",
+      pointRadius: 3,
+      fill: true,
+      tension: 0.35,
+    }],
+  };
+  const options = {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: { legend: { display: false }, tooltip: { enabled: true } },
+    scales: {
+      x: { ticks: { color: "#a99abf", maxTicksLimit: 5 }, grid: { display: false } },
+      y: { beginAtZero: true, ticks: { color: "#a99abf", precision: 0 }, grid: { color: "rgba(255,255,255,.08)" } },
+    },
+  };
 
   return (
     <div className="so-traffic-chart">
-      <svg viewBox="0 0 400 150" role="img" aria-label="Évolution des événements de sécurité sur la période sélectionnée">
-        <defs>
-          <linearGradient id="so-traffic-fill" x1="0" x2="0" y1="0" y2="1">
-            <stop offset="0%" stopColor="#9d71e8" stopOpacity=".42" />
-            <stop offset="100%" stopColor="#6a2fc8" stopOpacity=".02" />
-          </linearGradient>
-        </defs>
-        {[30, 71, 112].map((y) => <line key={y} x1="24" x2="376" y1={y} y2={y} className="so-chart-grid" />)}
-        <polygon points={area} fill="url(#so-traffic-fill)" />
-        <polyline points={points} className="so-traffic-line" />
-        {bins.map((value, index) => (
-          <circle key={`${index}-${value}`} cx={24 + index * 44} cy={112 - (value / maximum) * 82} r="3" className="so-traffic-point" />
-        ))}
-        <text x="24" y="140">{hours === 24 ? "-24 h" : `-${hours / 24} j`}</text>
-        <text x="355" y="140">Maint.</text>
-      </svg>
+      <ChartCanvas type="line" data={data} options={options} label="Évolution du trafic d’événements de sécurité" />
       <div className="so-chart-summary"><span>Événements observés</span><strong>{events.length}</strong></div>
     </div>
   );
@@ -83,19 +132,28 @@ function AttackTypes({ events }) {
   const entries = Object.entries(totals).sort((a, b) => b[1] - a[1]).slice(0, 5);
   const colors = ["#9d71e8", "#6a2fc8", "#d1b8ff", "#b36bff", "#7846bd"];
   const sum = entries.reduce((total, [, count]) => total + count, 0);
-  const gradient = entries.reduce((segments, [, count], index) => {
-    const from = segments.total;
-    const to = from + (sum ? (count / sum) * 100 : 0);
-    segments.parts.push(`${colors[index]} ${from}% ${to}%`);
-    segments.total = to;
-    return segments;
-  }, { total: 0, parts: [] }).parts.join(", ");
+  const chartData = {
+    labels: entries.map(([type]) => type),
+    datasets: [{
+      data: entries.map(([, count]) => count),
+      backgroundColor: entries.map((_, index) => colors[index]),
+      borderColor: "#171032",
+      borderWidth: 4,
+      hoverOffset: 5,
+    }],
+  };
+  const chartOptions = {
+    responsive: true,
+    maintainAspectRatio: false,
+    cutout: "68%",
+    plugins: { legend: { display: false } },
+  };
 
   if (!entries.length) return <p className="so-overview-empty">Aucune catégorie sur cette période.</p>;
 
   return (
     <div className="so-attack-types">
-      <div className="so-attack-types__donut" style={{ background: `conic-gradient(${gradient})` }} role="img" aria-label="Répartition des types d'attaques" />
+      <ChartCanvas type="doughnut" data={chartData} options={chartOptions} label="Répartition des types d’attaques" className="so-attack-types__donut" />
       <ul>
         {entries.map(([type, count], index) => (
           <li key={type}>
@@ -106,6 +164,32 @@ function AttackTypes({ events }) {
       </ul>
     </div>
   );
+}
+
+function SeverityChart({ events }) {
+  const severities = ["critical", "high", "medium", "low"];
+  const totals = severities.map((severity) => events.filter((event) => event.severity === severity).length);
+  const data = {
+    labels: severities.map((severity) => ({ critical: "Critique", high: "Élevée", medium: "Moyenne", low: "Faible" })[severity]),
+    datasets: [{
+      label: "Alertes",
+      data: totals,
+      backgroundColor: ["#ff456a", "#ff9f43", "#9d71e8", "#20d6a0"],
+      borderRadius: 6,
+      maxBarThickness: 34,
+    }],
+  };
+  const options = {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { ticks: { color: "#c8b8df" }, grid: { display: false } },
+      y: { beginAtZero: true, ticks: { color: "#a99abf", precision: 0 }, grid: { color: "rgba(255,255,255,.08)" } },
+    },
+  };
+
+  return <ChartCanvas type="bar" data={data} options={options} label="Nombre d’alertes par niveau de sévérité" className="so-severity-chart" />;
 }
 
 function RiskGauge({ risk, score }) {
@@ -191,6 +275,10 @@ export default function Overview({ alerts, loading, error }) {
         <article className="so-overview-panel">
           <div className="so-overview-panel__heading"><div><h3>Attack Types</h3><p>Répartition des alertes observées</p></div></div>
           <AttackTypes events={metrics.current} />
+        </article>
+        <article className="so-overview-panel">
+          <div className="so-overview-panel__heading"><div><h3>Severity</h3><p>Alertes par niveau de sévérité</p></div></div>
+          {metrics.current.length ? <SeverityChart events={metrics.current} /> : <p className="so-overview-empty">Aucune sévérité à afficher pour cette période.</p>}
         </article>
       </div>
     </section>
