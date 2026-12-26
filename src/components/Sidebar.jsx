@@ -1,8 +1,21 @@
 
-import React from "react";
-
 function Sidebar({ activePage, onNavigate }) {
   const menuItems = [
+    {
+      id: "overview",
+      label: "Overview",
+      icon: "▦"
+    },
+    {
+      id: "alerts",
+      label: "Alerts",
+      icon: "⚠"
+    },
+    {
+      id: "logs",
+      label: "Logs",
+      icon: "≡"
+    },
     {
       id: "attack-map",
       label: "Attack Map",
