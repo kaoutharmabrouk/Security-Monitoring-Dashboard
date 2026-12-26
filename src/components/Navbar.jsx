@@ -5,6 +5,8 @@ import { exportAlertsToCSV } from "../utils/exportCSV.js";
 function Navbar({ activePage }) {
   const pageTitles = {
     overview: "Security Overview",
+    alerts: "Alerts & Incidents",
+    logs: "Live Logs",
     "attack-map": "Attack Map",
     devices: "Devices"
   };

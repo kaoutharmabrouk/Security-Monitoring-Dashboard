@@ -39,6 +39,14 @@ export function addAlert(event) {
   notifyListeners();
 }
 
+// Résoudre ou ignorer un incident (F08)
+export function updateAlertStatus(id, status) {
+  alerts = alerts.map((alert) =>
+    alert.id === id ? { ...alert, status } : alert
+  );
+  notifyListeners();
+}
+
 // Envoyer une alerte via REST simulé
 export async function sendAlert(event) {
   const savedEvent = await restAdapter.sendEvent(event);

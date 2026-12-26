@@ -6,6 +6,11 @@ import Navbar from "./components/Navbar";
 import AttackMap from "./components/AttackMap";
 import Devices from "./components/Devices";
 import Overview from "./components/Overview";
+import WidgetHost from "./components/WidgetHost";
+import { mountAlerts } from "./widgets/alertsWidget.js";
+import { mountLogs } from "./widgets/logsWidget.js";
+import { startLogStore } from "./widgets/logStore.js";
+import { mountNotifications } from "./widgets/notifications.js";
 
 import {
   loadAlerts,
@@ -24,6 +29,8 @@ function App() {
   const [alertsError, setAlertsError] = useState("");
 
   useEffect(() => {
+    startLogStore();
+    const removeNotifications = mountNotifications();
     const unsubscribe = subscribeToAlerts(setAlerts);
     async function initializeDashboard() {
       try {
@@ -42,6 +49,7 @@ function App() {
     return () => {
       stopSimulation();
       unsubscribe();
+      removeNotifications();
     };
   }, []);
 
@@ -65,6 +73,8 @@ function App() {
               error={alertsError}
             />
           )}
+          {activePage === "alerts" && <WidgetHost mount={mountAlerts} />}
+          {activePage === "logs" && <WidgetHost mount={mountLogs} />}
           {activePage === "attack-map" && <AttackMap />}
           {activePage === "devices" && <Devices />}
         </div>

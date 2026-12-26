@@ -7,6 +7,16 @@ function Sidebar({ activePage, onNavigate }) {
       icon: "▦"
     },
     {
+      id: "alerts",
+      label: "Alerts",
+      icon: "⚠"
+    },
+    {
+      id: "logs",
+      label: "Logs",
+      icon: "≡"
+    },
+    {
       id: "attack-map",
       label: "Attack Map",
       icon: "🌍"
